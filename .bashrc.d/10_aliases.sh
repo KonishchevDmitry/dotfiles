@@ -18,18 +18,24 @@ ssh-tmux() {
 # ssh to tmux session on the home server
 server() {
     local host="server.lan"
-    {
+    local method="$1"
+
+    if ! {
         # General case: relying on DNS
         # host -a -W 1 "$host" > /dev/null 2>&1
 
         # VPN workaround: VPN overrides DNS, but IP is in /etc/hosts
         ping -c 3 -i 0.1 -t 1 -o server.lan > /dev/null 2>&1
-    } || host="konishchev.ru"
+    }; then
+        host="konishchev.ru"
+        [ -n "$method" ] || method="mosh"
+    fi
 
-    if [ "$1" == ssh ]; then
-        ssh-tmux "$host"
-    else
+    # Yandex VPN breaks mosh in LAN, so don't use it by default
+    if [ "$method" == mosh ]; then
         mosh "$host" -- tmux new-session -A -s ssh
+    else
+        ssh-tmux "$host"
     fi
 }
 
