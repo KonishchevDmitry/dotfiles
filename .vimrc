@@ -69,6 +69,20 @@ set linebreak
 set whichwrap=b,s,<,>,[,],l,h
 
 
+" Maximum width of text that is being inserted
+setlocal textwidth=120
+
+" Auto-wrap comments using textwidth
+setlocal formatoptions+=c
+
+" Do not auto-wrap text using textwidth
+setlocal formatoptions-=t
+
+" TODO: doesn't work everywhere
+" Where it makes sense, remove a comment leader when joining a line
+"setlocal formatoptions+=j
+
+
 " Ignore case in a search pattern
 set ignorecase
 
