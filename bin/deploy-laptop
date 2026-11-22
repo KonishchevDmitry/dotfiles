@@ -138,7 +138,7 @@ install-brew-packages() {(
     brew install coreutils diffutils findutils gawk gnu-sed gnu-tar gpatch grep less make
 
     brew install ansible codex ffmpeg fzf git gmailctl gnupg htop httpie jq kubectx lf mosh mutt ncdu parallel podman \
-        pstree ripgrep rsync sfm shadowsocks-rust socat sslscan syncthing telnet terminal-notifier tmux tree vim watch yq
+        pstree ripgrep rsync sfm shadowsocks-rust socat syncthing telnet terminal-notifier tmux tree vim watch yq
 
     brew install go pipx uv
     brew install deno # JS runtime for yt-dlp
