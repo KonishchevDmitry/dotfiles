@@ -125,6 +125,8 @@ sanitize-environment() {
 
 install-brew-packages() {(
     log "Installing Homebrew packages..."
+
+    export HOMEBREW_NO_ASK=1
     set -x
 
     # Homebrew's bash in contrast to system's bash supports completion
